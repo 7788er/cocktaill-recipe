@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2622">
+<title>经典鸡尾酒</title>
+<style>
+#cocktail-phone-preview {
+    padding: clamp(0px, 2.6vw, 22px);
+  }
+  #cocktail-phone-preview .cp-phone {
+    --cp-canvas: #2b2622;
+    --cp-card: #383330;
+    --cp-raised: #423b35;
+    --cp-edge: #504740;
+    --cp-edge-strong: #6f6257;
+    --cp-ink: #f7f5f0;
+    --cp-muted: #c7bdb1;
+    --cp-accent: #c6d3b0;
+    --cp-on-accent: #242b1c;
+    --cp-body-size: 15px;
+    width: min(100%, 414px);
+    height: 600px;
+    margin-inline: auto;
+    border: 1px solid var(--cp-edge);
+    border-radius: 29px;
+    background: var(--cp-canvas);
+    color: var(--cp-ink);
+    color-scheme: dark;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cp-edge-strong) var(--cp-canvas);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  }
+  #cocktail-phone-preview *, #cocktail-phone-preview *::before, #cocktail-phone-preview *::after { box-sizing: border-box; }
+  #cocktail-phone-preview [hidden] { display: none !important; }
+  #cocktail-phone-preview h2, #cocktail-phone-preview h3, #cocktail-phone-preview p,
+  #cocktail-phone-preview ul, #cocktail-phone-preview dl, #cocktail-phone-preview dd { margin: 0; }
+  #cocktail-phone-preview button, #cocktail-phone-preview input { font: inherit; color: inherit; }
+  #cocktail-phone-preview button { background: none; }
+  #cocktail-phone-preview button:focus-visible, #cocktail-phone-preview summary:focus-visible {
+    outline: 2px solid var(--cp-accent);
+    outline-offset: 2px;
+  }
+  #cocktail-phone-preview .cp-home, #cocktail-phone-preview .cp-detail { padding: 24px 22px 22px; }
+  #cocktail-phone-preview .cp-header h2 {
+    font-size: 24px;
+    line-height: 1.28;
+    font-weight: 650;
+    letter-spacing: .035em;
+    color: var(--cp-ink);
+  }
+  #cocktail-phone-preview .cp-search {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    margin-block: 19px 11px;
+    padding: 5px 5px 5px 14px;
+    gap: 9px;
+    border: 1px solid var(--cp-edge-strong);
+    background: var(--cp-raised);
+    border-radius: 13px;
+  }
+  #cocktail-phone-preview .cp-search:focus-within { outline: 2px solid var(--cp-accent); outline-offset: 2px; }
+  #cocktail-phone-preview .cp-search-icon {
+    flex: 0 0 14px;
+    position: relative;
+    width: 14px;
+    height: 14px;
+    margin-right: 3px;
+    border: 1.5px solid var(--cp-ink);
+    border-radius: 50%;
+  }
+  #cocktail-phone-preview .cp-search-icon::after {
+    position: absolute;
+    right: -5px;
+    bottom: -3px;
+    width: 6px;
+    height: 1.5px;
+    background: var(--cp-ink);
+    transform: rotate(46deg);
+    content: "";
+  }
+  #cocktail-phone-preview .cp-search input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    font-size: 16px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+  }
+  #cocktail-phone-preview .cp-search input::placeholder { color: var(--cp-muted); opacity: 1; }
+  #cocktail-phone-preview .cp-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  #cocktail-phone-preview .cp-submit {
+    min-height: 44px;
+    min-width: 54px;
+    padding: 2px 9px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--cp-ink);
+    color: var(--cp-canvas);
+    font-size: 14px;
+    font-weight: 650;
+  }
+  #cocktail-phone-preview .cp-search-clear { width: 44px; min-height: 44px; padding: 0; margin-inline: -7px; border: 0; color: var(--cp-muted); font-size: 22px; }
+  #cocktail-phone-preview .cp-filters {
+    display: grid;
+    grid-template-columns: 1.22fr .72fr 1.05fr;
+    gap: 8px;
+  }
+  #cocktail-phone-preview .cp-filters button, #cocktail-phone-preview .cp-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    border: 1px solid var(--cp-edge-strong);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 540;
+  }
+  #cocktail-phone-preview .cp-filters button { padding: 4px 5px; white-space: nowrap; }
+  #cocktail-phone-preview .cp-filters button[data-active="true"] { border-color: var(--cp-accent); color: var(--cp-accent); }
+  #cocktail-phone-preview .cp-filters button[aria-expanded="true"] { background: var(--cp-raised); }
+  #cocktail-phone-preview .cp-caret, #cocktail-phone-preview .cp-chevron {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+  #cocktail-phone-preview .cp-filters button[aria-expanded="true"] .cp-caret,
+  #cocktail-phone-preview details[open] summary .cp-caret { transform: rotate(225deg); }
+  #cocktail-phone-preview .cp-chevron { transform: rotate(-45deg); }
+  #cocktail-phone-preview .cp-filter-panel {
+    margin-top: 9px;
+    padding: 5px 11px 12px;
+    border: 1px solid var(--cp-edge);
+    border-radius: 12px;
+    background: var(--cp-card);
+  }
+  #cocktail-phone-preview .cp-filter-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  #cocktail-phone-preview .cp-filter-header h3 { color: var(--cp-ink); font-size: 14px; font-weight: 650; }
+  #cocktail-phone-preview .cp-text-action { min-height: 44px; padding: 0 3px; border: 0; color: var(--cp-accent); font-size: 13px; font-weight: 550; }
+  #cocktail-phone-preview .cp-options, #cocktail-phone-preview .cp-nested, #cocktail-phone-preview .cp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  #cocktail-phone-preview .cp-filter-empty { padding-block: 3px 7px; color: var(--cp-muted); font-size: 13px; }
+  #cocktail-phone-preview .cp-option { padding: 4px 10px; background: var(--cp-canvas); }
+  #cocktail-phone-preview .cp-option[aria-pressed="true"] { background: var(--cp-accent); border-color: var(--cp-accent); color: var(--cp-on-accent); }
+  #cocktail-phone-preview .cp-nested { width: 100%; padding-top: 8px; border-top: 1px solid var(--cp-edge); }
+  #cocktail-phone-preview .cp-active { display: flex; justify-content: space-between; gap: 7px; align-items: flex-start; margin-top: 5px; }
+  #cocktail-phone-preview .cp-chip { min-height: 44px; padding: 0; border: 0; }
+  #cocktail-phone-preview .cp-chip span { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border-radius: 7px; background: var(--cp-accent); color: var(--cp-on-accent); font-size: 13px; font-weight: 600; }
+  #cocktail-phone-preview .cp-clear { white-space: nowrap; }
+  #cocktail-phone-preview .cp-list-header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-block: 20px 9px; }
+  #cocktail-phone-preview .cp-active:not([hidden]) + .cp-list-header { padding-top: 7px; }
+  #cocktail-phone-preview .cp-list-header h3 { color: var(--cp-ink); font-size: 16px; font-weight: 650; }
+  #cocktail-phone-preview .cp-result-count { color: var(--cp-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  #cocktail-phone-preview .cp-list { display: grid; gap: 9px; list-style: none; padding: 0; }
+  #cocktail-phone-preview .cp-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 13px 31px 13px 14px;
+    border: 1px solid var(--cp-edge);
+    border-radius: 12px;
+    background: var(--cp-card);
+    text-align: left;
+  }
+  #cocktail-phone-preview .cp-card:hover { border-color: var(--cp-edge-strong); background: var(--cp-raised); }
+  #cocktail-phone-preview .cp-card-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 9px; }
+  #cocktail-phone-preview .cp-card-zh { color: var(--cp-ink); font-size: 18px; line-height: 1.32; font-weight: 650; }
+  #cocktail-phone-preview .cp-card-en { color: var(--cp-muted); font-size: 13px; letter-spacing: .015em; }
+  #cocktail-phone-preview .cp-card-copy { display: block; margin-top: 5px; color: var(--cp-ink); font-size: var(--cp-body-size); line-height: 1.55; }
+  #cocktail-phone-preview .cp-card .cp-chevron { position: absolute; top: 21px; right: 16px; color: var(--cp-muted); }
+  #cocktail-phone-preview .cp-empty { padding-top: 22px; padding-bottom: 25px; color: var(--cp-muted); text-align: center; font-size: 15px; }
+  #cocktail-phone-preview .cp-back {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 9px;
+    margin: -7px 0 10px;
+    padding: 0 7px 0 3px;
+    border: 0;
+    color: var(--cp-accent);
+    font-size: 14px;
+  }
+  #cocktail-phone-preview .cp-back .cp-chevron { transform: rotate(135deg); }
+  #cocktail-phone-preview .cp-drink-en { color: var(--cp-muted); font-size: 14px; letter-spacing: .04em; }
+  #cocktail-phone-preview .cp-drink-header h2 { margin-top: 3px; color: var(--cp-ink); font-size: 31px; letter-spacing: .025em; line-height: 1.24; font-weight: 650; }
+  #cocktail-phone-preview .cp-drink-copy { margin-top: 11px; color: var(--cp-ink); font-size: var(--cp-body-size); line-height: 1.65; }
+  #cocktail-phone-preview .cp-section-title { margin-block: 21px 9px; color: var(--cp-ink); font-size: 17px; font-weight: 650; }
+  #cocktail-phone-preview .cp-recipe { padding: 13px 14px 10px; background: var(--cp-card); border: 1px solid var(--cp-edge); border-radius: 12px; }
+  #cocktail-phone-preview .cp-version-title { padding-bottom: 3px; color: var(--cp-muted); font-size: 13px; }
+  #cocktail-phone-preview .cp-ingredient {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: baseline;
+    gap: 10px;
+    padding-block: 9px;
+    border-bottom: 1px solid var(--cp-edge);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  #cocktail-phone-preview .cp-ingredient dd { font-variant-numeric: tabular-nums; }
+  #cocktail-phone-preview .cp-method { margin-top: 12px; font-size: 14px; line-height: 1.45; }
+  #cocktail-phone-preview .cp-recipe-note { margin-top: 6px; color: var(--cp-muted); font-size: 13px; line-height: 1.5; }
+  #cocktail-phone-preview .cp-recipe-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; margin-top: 7px; }
+  #cocktail-phone-preview .cp-credit { color: var(--cp-muted); font-size: 13px; }
+  #cocktail-phone-preview .cp-star { min-height: 44px; margin-inline-start: auto; padding: 3px 9px; border: 1px solid var(--cp-edge-strong); border-radius: 8px; color: var(--cp-accent); font-size: 13px; }
+  #cocktail-phone-preview .cp-star[aria-pressed="true"] { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-on-accent); }
+  #cocktail-phone-preview .cp-more { margin-top: 10px; }
+  #cocktail-phone-preview .cp-more summary { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; padding-inline: 10px; border: 1px solid var(--cp-edge); border-radius: 9px; list-style: none; font-size: 14px; }
+  #cocktail-phone-preview .cp-more summary::-webkit-details-marker { display: none; }
+  #cocktail-phone-preview .cp-variants { display: grid; gap: 9px; padding-top: 9px; }
+  #cocktail-phone-preview .cp-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 360px) {
+    #cocktail-phone-preview .cp-home, #cocktail-phone-preview .cp-detail { padding-inline: 14px; }
+    #cocktail-phone-preview .cp-filters { gap: 5px; }
+    #cocktail-phone-preview .cp-filters button { gap: 5px; }
+    #cocktail-phone-preview .cp-home { padding-top: 20px; }
+  }
+:root {
+  color-scheme: dark;
+  background: #211e1b;
+}
+html, body { margin: 0; }
+body {
+  background-image: radial-gradient(#4b4238 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+button, summary { cursor: pointer; }
+
+#cocktail-phone-preview { padding: 18px 12px; }
+#cocktail-phone-preview .cp-phone { height: min(640px, calc(100dvh - 36px)); }
+
+@media (max-width: 480px) {
+  :root, body { background: #2b2622; }
+  #cocktail-phone-preview { padding: 0; }
+  #cocktail-phone-preview .cp-phone {
+    --screen-padding: 22px;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  #cocktail-phone-preview .cp-home, #cocktail-phone-preview .cp-detail {
+    padding-top: calc(24px + env(safe-area-inset-top, 0px));
+    padding-right: max(var(--screen-padding), env(safe-area-inset-right, 0px));
+    padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(var(--screen-padding), env(safe-area-inset-left, 0px));
+  }
+}
+@media (max-width: 360px) {
+  #cocktail-phone-preview .cp-phone { --screen-padding: 14px; }
+}
+</style>
+</head>
+<body>
+<div id="cocktail-phone-preview">
+  <div class="cp-phone" aria-label="经典鸡尾酒酒单">
+    <section class="cp-home" aria-label="酒单">
+      <header class="cp-header">
+        <h2>经典鸡尾酒</h2>
+      </header>
+
+      <form class="cp-search" role="search" aria-label="按酒名查找">
+        <span class="cp-search-icon" aria-hidden="true"></span>
+        <input id="cp-drink-query" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" maxlength="120"
+          placeholder="搜中英文酒名" aria-label="搜中英文酒名">
+        <button class="cp-search-clear cursor-interaction" data-action="clear-query" type="button" aria-label="清除酒名" hidden>×</button>
+        <button class="cp-submit cursor-interaction" type="submit">搜索</button>
+      </form>
+
+      <nav class="cp-filters" aria-label="筛选鸡尾酒">
+        <button class="cursor-interaction" type="button" data-group="taste" aria-expanded="false" aria-controls="cp-filter-panel">
+          <span>口味与风味</span><span class="cp-caret" aria-hidden="true"></span>
+        </button>
+        <button class="cursor-interaction" type="button" data-group="strength" aria-expanded="false" aria-controls="cp-filter-panel">
+          <span>度数</span><span class="cp-caret" aria-hidden="true"></span>
+        </button>
+        <button class="cursor-interaction" type="button" data-group="spirits" aria-expanded="false" aria-controls="cp-filter-panel">
+          <span>用哪些酒</span><span class="cp-caret" aria-hidden="true"></span>
+        </button>
+      </nav>
+
+      <section id="cp-filter-panel" class="cp-filter-panel" aria-labelledby="cp-filter-title" hidden>
+        <div class="cp-filter-header">
+          <h3 id="cp-filter-title"></h3>
+          <button data-action="close-filter" class="cp-text-action cursor-interaction" type="button">完成</button>
+        </div>
+        <div class="cp-options" aria-label="可选标签"></div>
+      </section>
+
+      <div class="cp-active" aria-label="已选条件" hidden>
+        <div class="cp-chips"></div>
+        <button data-action="clear-filters" class="cp-text-action cp-clear cursor-interaction" type="button">清空</button>
+      </div>
+      <div class="cp-list-header">
+        <h3 id="cp-results-title">全部经典</h3>
+        <span class="cp-result-count" aria-live="polite"></span>
+      </div>
+      <ul class="cp-list" aria-labelledby="cp-results-title"></ul>
+      <div class="cp-empty" hidden>
+        <p>没有符合条件的鸡尾酒</p>
+        <button type="button" class="cp-text-action cursor-interaction" data-action="reset-search">清空搜索和筛选</button>
+      </div>
+    </section>
+
+    <section class="cp-detail" aria-labelledby="cp-detail-name" hidden>
+      <button class="cp-back cursor-interaction" data-action="back" type="button">
+        <span class="cp-chevron" aria-hidden="true"></span>返回酒单
+      </button>
+      <header class="cp-drink-header">
+        <p class="cp-drink-en"></p>
+        <h2 id="cp-detail-name"></h2>
+        <p class="cp-drink-copy"></p>
+      </header>
+      <section aria-labelledby="cp-recipe-title">
+        <h3 id="cp-recipe-title" class="cp-section-title">配方</h3>
+        <div class="cp-featured"></div>
+        <details class="cp-more">
+          <summary class="cursor-interaction"><span class="cp-more-label"></span><span class="cp-caret" aria-hidden="true"></span></summary>
+          <div class="cp-variants"></div>
+        </details>
+      </section>
+      <div class="cp-announcement" role="status" aria-live="polite"></div>
+    </section>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("cocktail-phone-preview");
+  const pick = selector => root.querySelector(selector);
+  const phone = pick(".cp-phone");
+  const mobileLayout = window.matchMedia("(max-width: 480px)");
+  const scroller = () => mobileLayout.matches ? document.scrollingElement : phone;
+  const home = pick(".cp-home");
+  const detail = pick(".cp-detail");
+  const form = pick(".cp-search");
+  const query = pick("#cp-drink-query");
+  const panel = pick("#cp-filter-panel");
+  const options = pick(".cp-options");
+  const chipList = pick(".cp-chips");
+  const results = pick(".cp-list");
+  const more = pick(".cp-more");
+  const groups = {
+    taste: { title: "口味与风味", values: ["清爽", "偏酸", "酸甜", "偏甜", "苦甜", "微苦", "咸鲜", "干净", "气泡", "绵密", "柑橘", "果香", "浆果", "花香", "草本", "薄荷", "蜂蜜", "抹茶", "可可"] },
+    strength: { title: "度数", values: ["低", "中", "高"] },
+    spirits: { title: "用哪些酒", values: ["金酒", "朗姆", "伏特加", "威士忌", "龙舌兰", "白兰地", "干味美思", "红味美思"] },
+  };
+  const liqueurs = ["橙味利口酒","苦味利口酒","樱桃利口酒","莓果利口酒","花香利口酒","草本利口酒","薄荷利口酒","杏味利口酒","蜜瓜利口酒","苹果利口酒","香蕉利口酒","抹茶利口酒","可可利口酒"];
+  const drinks = [
+    {
+      key: "20th-century", zh: "二十世纪", en: "20th Century", aliases: [],
+      tags: ["酸甜","可可","柑橘","金酒","可可利口酒"],
+      copy: "刮下一点可可屑，旁边切开一只柠檬。入口酸亮，转过来才尝到可可香。",
+      recipes: [
+        {
+          ingredients: [["植物学家金酒","45 ml"],["利莱白利口(LILLET)","22.5 ml"],["吉发德白可可利口(GIFFARD)","15 ml"],["黄柠","22.5 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "archangel", zh: "大天使", en: "Archangel", aliases: [],
+      tags: ["清爽","苦甜","柑橘","金酒","苦味利口酒"],
+      copy: "冰黄瓜才切开，水润的清气冒出来。喝下去，嘴里留一点橙皮的苦甜。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","60 ml"],["阿佩罗利口","20 ml"],["黄瓜（捣碎）","约15 g"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "argentina", zh: "阿根廷", en: "Argentina", aliases: [],
+      tags: ["苦甜","柑橘","草本","金酒","干味美思","橙味利口酒"],
+      copy: "橙皮掰开，香气先冒出来。入口有一点甜，舌根留着淡淡的香料苦。",
+      recipes: [
+        {
+          ingredients: [["亨利爵士金酒","30 ml"],["卡帕诺干味美思","30 ml"],["君度利口","7.5 ml"],["D.O.M","7.5 ml"],["安高天娜橙味苦精","1 dash"],["安高天娜原味苦精","1 dash"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "aviation", zh: "飞行", en: "Aviation", aliases: [],
+      tags: ["酸甜","花香","柑橘","果香","金酒","樱桃利口酒","花香利口酒"],
+      copy: "紫罗兰香从杯口散开，野樱桃的甜跟着浮上来，末了留一点柠檬酸。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["野樱桃利口(Luxardo)","12.5 ml"],["比特储斯紫罗兰利口(Bitter Truth)","1.5吧勺"],["黄柠","17~20 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "bartender", zh: "调酒师", en: "Bartender", aliases: [],
+      tags: ["偏甜","微苦","草本","柑橘","高","金酒","干味美思","橙味利口酒"],
+      copy: "橙皮的甜香裹着一股扎实的酒劲，草木的微苦在嘴里停得久。",
+      recipes: [
+        {
+          ingredients: [["哥顿金酒","45 ml"],["杜凌干味美思","15 ml"],["杜本内利口(DUBONNET)","10 ml"],["甘曼怡利口(Grand Marnier)","一把勺"],["提欧佩佩雪莉酒(TIO PEPE)","15 ml"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "beautiful-waves", zh: "美丽波浪", en: "Beautiful Waves", aliases: [],
+      tags: ["酸甜","果香","柑橘","金酒","杏味利口酒","蜜瓜利口酒"],
+      copy: "熟蜜瓜散着甜香，旁边切开一枚杏，酸一点的青柠给这口甜收尾。",
+      recipes: [
+        {
+          ingredients: [["哥顿金酒","60 ml"],["吉发德黄杏利口(GIFFARD)","5 ml"],["蜜多利利口(MIDORI)","5 ml"],["青柠汁","20 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "bee-s-knees", zh: "蜂之膝", en: "Bee's Knees", aliases: [],
+      tags: ["酸甜","蜂蜜","柑橘","金酒"],
+      copy: "一勺花蜜在舌尖化开，甜里有细细的花香，柠檬把这股甜收住。",
+      recipes: [
+        {
+          ingredients: [["绵羊金酒","60 ml"],["枣花蜜","15 ml"],["黄柠","20 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "bloodhound", zh: "寻血猎犬", en: "Bloodhound", aliases: [],
+      tags: ["偏甜","浆果","草本","中","金酒","干味美思","红味美思"],
+      copy: "一颗熟草莓满口是汁，甜味退下去，嘴里还有一点草叶的清香。",
+      recipes: [
+        {
+          ingredients: [["添加利10号金酒","60 ml"],["曼奇诺干味美思","10 ml"],["卡帕诺安迪卡红味美思(ANTICA FORMULA)","7 ml"],["新鲜草莓（去蒂碾碎）","两颗"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "blue-mountain", zh: "蓝山", en: "Blue Mountain", aliases: [],
+      tags: ["苦甜","果香","草本","金酒","朗姆","红味美思","苦味利口酒","香蕉利口酒"],
+      copy: "一口熟香蕉的香气，底下有凉凉的草叶苦味，酒劲也逐渐上来。",
+      recipes: [
+        {
+          ingredients: [["植物学家金酒","30 ml"],["曼奇诺红味美思","20 ml"],["吉发德香蕉利口(GIFFARD)","15 ml"],["菲奈特利口(FERNET)","7.5 ml"],["玛督莎白朗姆","15 ml"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "brambles", zh: "荆棘", en: "Brambles", aliases: [],
+      tags: ["酸甜","清爽","浆果","柑橘","金酒","莓果利口酒"],
+      copy: "深色莓果汁沿着碎冰往下淌。入口冰凉，酸里有熟莓子的甜。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","60 ml"],["香博利口（漂浮）","15 ml"],["青柠","20 ml"],["双糖","8 ml"]],
+          method: "摇和", note: "shake完滤入装满碎冰的rock杯中",
+        },
+      ],
+    },
+    {
+      key: "casino", zh: "赌场", en: "Casino", aliases: [],
+      tags: ["酸甜","果香","柑橘","微苦","金酒","樱桃利口酒"],
+      copy: "咬破一颗熟樱桃，甜意刚漫开，柠檬的酸和一点苦就跟了过来。",
+      recipes: [
+        {
+          ingredients: [["海曼老汤姆金酒","45 ml"],["野樱桃利口(Luxardo)","12.5 ml"],["黄柠","17~20 ml"],["安高天娜原味苦精","1 dash"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "charlie-chaplin", zh: "查理卓别林", en: "Charlie Chaplin", aliases: [],
+      tags: ["酸甜","果香","浆果","金酒","杏味利口酒"],
+      copy: "熟杏的甜贴着野李的果香，青柠把最后一口收得清清爽爽。",
+      recipes: [
+        {
+          ingredients: [["海曼黑刺李金酒","40 ml"],["吉发德黄杏利口(GIFFARD)","15 ml"],["青柠","20 ml"],["双糖","0.75吧勺"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "clover-club", zh: "三叶草俱乐部", en: "Clover Club", aliases: [],
+      tags: ["酸甜","浆果","柑橘","绵密","中","金酒","干味美思"],
+      copy: "先碰到一层细软泡沫，接着是覆盆子的甜，柠檬的酸留到最后。",
+      recipes: [
+        {
+          ingredients: [["必富达金酒","45 ml"],["杜凌干味美思","15 ml"],["覆盆子糖浆","10 ml"],["黄柠","10 ml"],["青柠","10 ml"],["蛋清","20 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "corpse-reviver-2", zh: "死而复生二号", en: "Corpse Reviver#2", aliases: [],
+      tags: ["偏酸","柑橘","草本","金酒","橙味利口酒"],
+      copy: "刚挤的柠檬汁带出橙香，咽下后嘴里还留着一点草木气。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","22.5 ml"],["利莱白利口(LILLET)","22.5 ml"],["君度利口","22.5 ml"],["黄柠汁","22.5 ml"]],
+          method: "摇和", note: "苦艾洗杯",
+        },
+      ],
+    },
+    {
+      key: "dirty-martini", zh: "脏马天尼", en: "Dirty Martini", aliases: [],
+      tags: ["咸鲜","中","金酒","干味美思"],
+      copy: "腌橄榄的罐子刚打开，咸鲜气扑过来。喝完嘴里还留着扎实的橄榄味。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","60 ml"],["卡帕诺干味美思","10 ml"],["欧格利司橄榄罐头汁","30 ml"]],
+          method: "摇和", note: "欧格利司橄榄两颗碾碎",
+        },
+      ],
+    },
+    {
+      key: "dot", zh: "小圆点", en: "Dot", aliases: [],
+      tags: ["酸甜","果香","柑橘","金酒","橙味利口酒","杏味利口酒"],
+      copy: "切开熟杏，一丝橙皮香贴着果肉的甜。喝完，嘴里很快变得干爽。",
+      recipes: [
+        {
+          ingredients: [["哥顿金酒","30 ml"],["吉发德黄杏利口(GIFFARD)","10 ml"],["君度利口","15 ml"],["提欧佩佩雪莉酒(TIO PEPE)","30 ml"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "emerson", zh: "艾默生", en: "Emerson", aliases: [],
+      tags: ["酸甜","果香","草本","金酒","红味美思","樱桃利口酒"],
+      copy: "野樱桃带着一点酸，甜味饱满，嘴里慢慢浮出干草叶的香气。",
+      recipes: [
+        {
+          ingredients: [["海曼老汤姆金酒","45 ml"],["杜凌红味美思","30 ml"],["路萨朵野樱桃利口(LUXARDO)","7.5 ml"],["青柠汁","15 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "english-rose", zh: "英伦玫瑰", en: "English Rose", aliases: [],
+      tags: ["酸甜","花香","果香","柑橘","金酒","干味美思","花香利口酒"],
+      copy: "紫罗兰的气息从杯口散开。入口是柠檬的酸，挨着一点石榴甜。",
+      recipes: [
+        {
+          ingredients: [["马丁米勒金酒","50 ml"],["曼奇诺干味美思","22.5 ml"],["比特储斯紫罗兰利口","7.5 ml"],["黄柠汁","7.5 ml"],["红石榴糖","一把勺"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "fallen-angel", zh: "堕落天使", en: "Fallen Angel", aliases: [],
+      tags: ["偏酸","清爽","薄荷","柑橘","金酒","薄荷利口酒"],
+      copy: "薄荷叶在掌心揉开，凉意和青柠酸一起冒出来，舌根留一点苦。",
+      recipes: [
+        {
+          ingredients: [["亨利爵士金酒","60 ml"],["坦福吉白薄荷利口酒(TAMPUS)","15 ml"],["青柠汁","22.5 ml"],["安高天娜原味苦精","2 dash"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "fix-one-s-eyes-on", zh: "注目", en: "Fix one's eyes on", aliases: [],
+      tags: ["花香","草本","柑橘","金酒","干味美思","花香利口酒"],
+      copy: "杯口是淡淡的紫罗兰，入口的草木香浓得多，还带一点橙皮苦。",
+      recipes: [
+        {
+          ingredients: [["必富达24金酒","60 ml"],["卡帕诺干味美思","20 ml"],["比特储斯紫罗兰利口(BITTER TRUTH)","一把勺"],["绿精灵苦艾","7.5 ml"],["比特储斯橙味苦精(BITTER TRUTH)","1 dash"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "french-blonde", zh: "法国金发女郎", en: "French Blonde", aliases: [],
+      tags: ["酸甜","柑橘","花香","微苦","金酒","花香利口酒"],
+      copy: "掰开一瓣冰西柚，果汁酸爽，带点果皮苦，杯口浮着淡淡的白花香。",
+      recipes: [
+        {
+          ingredients: [["海曼干金酒","30 ml"],["利莱白利口(LILLET)","22.5 ml"],["圣哲曼接骨木花利口酒(ST-GERMAN)","8 ml"],["西柚汁","60 ml"],["柠檬苦精","2 dash"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "gibson", zh: "吉布森", en: "Gibson", aliases: [],
+      tags: ["干净","咸鲜","金酒","干味美思"],
+      copy: "一颗腌小洋葱带来细细的咸香，酒味清冽，喉咙很快暖起来。",
+      recipes: [
+        {
+          ingredients: [["添加利10号金酒","45 ml"],["植物学家金酒","30 ml"],["卡帕诺干味美思","15 ml"],["安高天娜橙味苦精","1 dash"]],
+          method: "搅拌", note: "珍珠洋葱一颗入杯装饰",
+        },
+      ],
+    },
+    {
+      key: "gimlet", zh: "吉姆雷特", en: "Gimlet", aliases: [],
+      tags: ["偏酸","清爽","柑橘","中","金酒"],
+      copy: "青柠刚切开，清亮的酸直抵舌尖，最后尝到一点清甜。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","60 ml"],["青柠","20 ml"],["双糖","8 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "gin-fizz", zh: "金菲士", en: "Gin Fizz", aliases: [],
+      tags: ["酸甜","清爽","气泡","柑橘","金酒"],
+      copy: "刚挤好的柠檬汁在气泡里翻起来，入口清爽带酸，最后留一点淡甜。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","60 ml"],["双糖","8 ml"],["黄柠","20 ml"],["苏打水","补满"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "gin-rickey", zh: "金瑞奇", en: "Gin Rickey", aliases: [],
+      tags: ["偏酸","清爽","气泡","柑橘","微苦","金酒"],
+      copy: "青柠在杯沿散出香气，一口气泡爽快带酸，舌尖跟着泛起一点微苦。",
+      recipes: [
+        {
+          ingredients: [["金酒","45~60 ml"],["汤力水","补满"],["青柠","一角"]],
+          method: "杯中直接调制", note: "不同金酒有不同汤力水组合",
+        },
+      ],
+    },
+    {
+      key: "gin-tonic", zh: "金汤力", en: "Gin Tonic", aliases: [],
+      tags: ["偏酸","清爽","气泡","柑橘","微苦","金酒"],
+      copy: "冰块上挤一角青柠，气泡细密，青柠香过去还有一点清淡的苦。",
+      recipes: [
+        {
+          ingredients: [["金酒","45~60 ml"],["汤力水","补满"],["青柠","一角"]],
+          method: "杯中直接调制", note: "不同金酒有不同汤力水组合",
+        },
+      ],
+    },
+    {
+      key: "heaven", zh: "天堂", en: "Heaven", aliases: [],
+      tags: ["酸甜","果香","柑橘","低","金酒","杏味利口酒"],
+      copy: "橙汁的甘甜里有熟杏的香，舌尖还碰得到一点柠檬酸。",
+      recipes: [
+        {
+          ingredients: [["诺迪斯金酒","45 ml"],["吉发德黄杏利口(GIFFARD)","15 ml"],["橙汁","45 ml"],["黄柠","15 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "jade-cool", zh: "翡翠酷乐", en: "Jade Cool", aliases: [],
+      tags: ["酸甜","清爽","气泡","薄荷","柑橘","金酒","薄荷利口酒"],
+      copy: "一片薄荷叶刚揉开，凉意就跟着气泡浮起来，嘴里还有一点柠檬酸。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["Get27绿薄荷利口","15 ml"],["双糖","8 ml"],["黄柠","25 ml"],["苏打水","补满"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "killer-queen", zh: "杀手皇后", en: "Killer Queen", aliases: [],
+      tags: ["微苦","花香","果香","金酒"],
+      copy: "玫瑰香浮在杯沿，带着一点果甜。喝下去，还留一点香料的微苦。",
+      recipes: [
+        {
+          ingredients: [["季凡藤花金酒","60 ml"],["利莱白利口(LILLET)","22.5 ml"],["利莱桃红利口(LILLET)","7.5 ml"],["安高天娜原味苦精","2 dash"],["玫瑰糖浆","一把勺"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "last-word", zh: "遗言", en: "Last Word", aliases: [],
+      tags: ["偏酸","草本","柑橘","果香","金酒","樱桃利口酒","草本利口酒"],
+      copy: "一把草叶在手心揉开，浓浓的草木气息扑过来，青柠酸里落下一点樱桃甜。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["野樱桃利口(Luxardo)","15 ml"],["查特绿利口","22.5 ml"],["青柠汁","25~30 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "lucien-gaudin", zh: "卢西恩·高丁", en: "Lucien·Gaudin", aliases: [],
+      tags: ["苦甜","柑橘","金酒","干味美思","橙味利口酒","苦味利口酒"],
+      copy: "含住一小片糖渍橙皮，橙香和甜味慢慢化开，皮上的苦格外清楚。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["卡帕诺干味美思","15 ml"],["金巴利利口","15 ml"],["君度利口","10 ml"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "lucky-no-6", zh: "幸运6号", en: "Lucky No.6", aliases: [],
+      tags: ["酸甜","抹茶","柑橘","金酒","抹茶利口酒"],
+      copy: "一口抹茶的微涩，碰上一点鲜柠檬的酸。茶香和清苦都留得住。",
+      recipes: [
+        {
+          ingredients: [["三得利六金酒","45 ml"],["Hermes抹茶利口酒","15 ml"],["黄柠汁","15 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "martini", zh: "马天尼", en: "Martini", aliases: ["Dry Martini","干马天尼"],
+      tags: ["干净","清爽","高","金酒","干味美思"],
+      copy: "走进雪后的松林，吸入一口清冷的空气，感受喉咙泛起的暖意。",
+      recipes: [
+        {
+          ingredients: [["添加利10号金酒","45 ml"],["植物学家金酒","30 ml"],["卡帕诺干味美思","15 ml"],["安高天娜橙味苦精","1 dash"]],
+          method: "搅拌", credit: "苏州 · sleeping dog · 玄曲",
+        },
+        {
+          ingredients: [["金酒","60 ml"],["干味美思","10 ml"]],
+          method: "搅拌", demo: true,
+        },
+      ],
+    },
+    {
+      key: "million-dollar", zh: "百万美元", en: "Million Dollar", aliases: [],
+      tags: ["酸甜","果香","绵密","金酒","红味美思"],
+      copy: "菠萝的甜香先到，细软泡沫里透出石榴和柠檬的酸。",
+      recipes: [
+        {
+          ingredients: [["哥顿金酒","30 ml"],["杜凌红味美思","15 ml"],["菠萝汁","15 ml"],["红石榴糖","7 ml"],["蛋清","20 ml"],["黄柠","20 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "millionaire", zh: "百万富翁", en: "Millionaire", aliases: [],
+      tags: ["酸甜","果香","柑橘","金酒","朗姆","杏味利口酒"],
+      copy: "熟杏和酸李的果香很浓。柠檬酸从里面透出来，最后留一点木香。",
+      recipes: [
+        {
+          ingredients: [["海曼黑刺李金酒","20 ml"],["吉发德黄杏利口","15 ml"],["百加得8年","30 ml"],["黄柠","25 ml"],["红石榴糖","5 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "monastery", zh: "修道院", en: "Monastery", aliases: [],
+      tags: ["酸甜","草本","柑橘","微苦","金酒","草本利口酒"],
+      copy: "掰开一瓣西柚，酸里有果皮的微苦，细尝还有一点花蜜和草叶香。",
+      recipes: [
+        {
+          ingredients: [["添加利10号金酒","50 ml"],["查特黄利口","15 ml"],["西柚汁","15 ml"],["黄柠汁","7.5 ml"],["双糖","5 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "monkey-gland", zh: "猴腺", en: "Monkey Gland", aliases: [],
+      tags: ["偏甜","柑橘","草本","低","金酒"],
+      copy: "鲜橙的甜铺满舌头，里面带点石榴香，最后露出一丝清凉的草叶气。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["橙汁","30 ml"],["红石榴糖浆","10 ml"],["苦艾酒","两吧勺"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "negroni", zh: "尼格罗尼", en: "Negroni", aliases: [],
+      tags: ["苦甜","草本","柑橘","金酒","红味美思","苦味利口酒"],
+      copy: "咬下一小片糖渍橙皮。甜味慢慢退去，橙皮苦和草木香还留在舌头上。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["卡帕诺安迪卡红味美思ANTICA FORMULA","15 ml"],["金巴利利口CAMPARI","25 ml"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "negroni-sour", zh: "尼格罗尼酸", en: "Negroni Sour", aliases: [],
+      tags: ["酸甜","草本","柑橘","微苦","中","金酒","红味美思","苦味利口酒"],
+      copy: "捏一瓣柠檬，酸味马上亮起来。几秒后，舌尖还能辨出甜味和草木的苦。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["卡帕诺安迪卡红味美思","20 ml"],["金巴利利口","25 ml"],["黄柠","30 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "orange-blossom", zh: "橙花", en: "Orange Blossom", aliases: [],
+      tags: ["酸甜","柑橘","果香","金酒"],
+      copy: "掰开一只鲜橙，橙汁的甜铺满嘴里，末了带一点柠檬的清酸。",
+      recipes: [
+        {
+          ingredients: [["亨利爵士金酒","45 ml"],["橙汁","60 ml"],["黄柠","5 ml"],["双糖","一吧勺"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "pegu-club", zh: "勃固俱乐部", en: "Pegu Club", aliases: [],
+      tags: ["偏酸","柑橘","微苦","金酒","橙味利口酒"],
+      copy: "橙皮的香气先铺开，柠檬的酸接着冒头，最后还有一点轻轻的苦。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["君度利口","20 ml"],["黄柠","22.5 ml"],["双糖","一把勺"],["比特储斯橙味苦精(Bitter Truth)","2 dash"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "penguin-s-suit", zh: "企鹅的西装", en: "Penguin's suit", aliases: [],
+      tags: ["苦甜","果香","草本","金酒","干味美思","红味美思","苦味利口酒","樱桃利口酒"],
+      copy: "樱桃香浓，甜味刚过去，舌根就尝到干草叶的清苦。",
+      recipes: [
+        {
+          ingredients: [["哥顿金酒","60 ml"],["卡帕诺干味美思","10 ml"],["曼奇诺红味美思","10 ml"],["吉发德樱桃利口(GIFFARD)","7.5 ml"],["杜凌苦蒿利口","7.5 ml"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "pink-lady", zh: "红粉佳人", en: "Pink Lady", aliases: [],
+      tags: ["酸甜","果香","绵密","金酒","白兰地"],
+      copy: "石榴的甜漫过一层细软泡沫，苹果香随后浮起来，嘴里还留着柠檬的酸。",
+      recipes: [
+        {
+          ingredients: [["必富达金酒","22.5 ml"],["布勒伊酒堡卡瓦多斯(Chateau Du Breuil)","22.5 ml"],["红石榴糖浆","15 ml"],["黄柠","25 ml"],["蛋清","20 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "ramos-gin-fizz", zh: "拉莫斯金菲士", en: "Ramos Gin Fizz", aliases: [],
+      tags: ["酸甜","气泡","绵密","柑橘","金酒"],
+      copy: "细软的奶沫碰到嘴唇。底下是柠檬的酸甜，细小的气泡在舌尖跳开。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["奶油","60 ml"],["黄柠","15 ml"],["青柠","15 ml"],["双糖","20 ml"],["蛋清","30 ml"]],
+          method: "摇和", note: "苏打水拉高",
+        },
+      ],
+    },
+    {
+      key: "rattle", zh: "乒乓", en: "Rattle", aliases: [],
+      tags: ["酸甜","浆果","花香","金酒","花香利口酒"],
+      copy: "咬开一颗野李，果酸里散出淡淡的花香，咽下还能尝到柠檬。",
+      recipes: [
+        {
+          ingredients: [["海曼黑刺李金酒","50 ml"],["比特储斯紫罗兰利口(Bitter Truth)","10 ml"],["黄柠","15 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "remember-the-alimony", zh: "记住赡养费", en: "Remember the Alimony", aliases: [],
+      tags: ["微苦","草本","金酒","苦味利口酒"],
+      copy: "刚折断的青叶带着一点干果香。苦味在舌根停得久，只有很轻的甜。",
+      recipes: [
+        {
+          ingredients: [["亨利爵士金酒","30 ml"],["希娜利口(CYNAR)","30 ml"],["提欧佩佩雪莉酒(TIO PEPE)","40 ml"]],
+          method: "搅拌",
+        },
+      ],
+    },
+    {
+      key: "satan-s-beard", zh: "撒旦的胡须", en: "Satan's Beard", aliases: [],
+      tags: ["苦甜","柑橘","草本","金酒","干味美思","红味美思","橙味利口酒"],
+      copy: "橙皮一捏，香气扑到指尖。杯里有橙汁的甜，也有一丝香料的苦。",
+      recipes: [
+        {
+          ingredients: [["马丁米勒金酒","50 ml"],["曼奇诺干味美思","10 ml"],["卡帕诺安迪卡红味美思(ANTICA FORMULA)","15 ml"],["甘曼怡利口(Grand Marnier)","10 ml"],["橙汁","15 ml"],["安高天娜原味苦精","2 dash"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "sawyer", zh: "锯木匠", en: "Sawyer", aliases: [],
+      tags: ["偏酸","微苦","草本","柑橘","金酒"],
+      copy: "青柠的酸很直接，橙皮和香料味紧跟上来，嘴里的苦留得格外久。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["青柠汁","20 ml"],["双糖","8 ml"],["安高天娜原味苦精","10 ml"],["安高天娜橙味苦精","10 ml"],["裴巧苦精","8 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "silver-bullet", zh: "银色子弹", en: "Silver Bullet", aliases: [],
+      tags: ["偏酸","草本","柑橘","金酒","草本利口酒"],
+      copy: "指尖揉开几片嫩叶，清鲜的草香冒出来，贴着柠檬的酸一起散开。",
+      recipes: [
+        {
+          ingredients: [["植物学家金酒","60 ml"],["莳萝利口酒","15 ml"],["黄柠","15 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "singapore-sling", zh: "新加坡司令", en: "Singapore Sling", aliases: [],
+      tags: ["酸甜","果香","草本","金酒","橙味利口酒","樱桃利口酒"],
+      copy: "切开的菠萝正淌汁，青柠酸透进甜香里，嘴里还留一点樱桃味。",
+      recipes: [
+        {
+          ingredients: [["必富达金酒","45 ml"],["君度利口","20 ml"],["荷润红樱桃利口(HEERING)","10 ml"],["D.O.M","5 ml"],["菠萝汁","60 ml"],["青柠汁","25 ml"],["红石榴糖浆","8 ml"],["安高天娜原味苦精","2 dash"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "sloe-gin-fizz", zh: "黑刺李金菲士", en: "Sloe Gin Fizz", aliases: [],
+      tags: ["酸甜","气泡","浆果","柑橘","金酒","莓果利口酒"],
+      copy: "深色莓子的香气从气泡里钻出来，果甜过后是柠檬酸，还有一点涩。",
+      recipes: [
+        {
+          ingredients: [["海曼黑刺李金酒","50 ml"],["香博利口","10 ml"],["双糖","8 ml"],["黄柠","22.5 ml"],["苏打水","补满"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "southside", zh: "南方", en: "Southside", aliases: [],
+      tags: ["偏酸","清爽","薄荷","柑橘","金酒"],
+      copy: "手心揉开一片薄荷，清凉的气息里挤进一点青柠汁。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","60 ml"],["青柠","20 ml"],["双糖","8 ml"],["新鲜薄荷叶","8片"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "tender-eleven", zh: "温柔的十一号", en: "Tender Eleven", aliases: [],
+      tags: ["酸甜","果香","柑橘","金酒","橙味利口酒","苹果利口酒"],
+      copy: "咬下一口脆青苹果，果香清甜，青柠的酸紧跟着冒出来。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["乐嘉青苹果利口(LEJAY)","15 ml"],["蓝橙利口","两吧勺"],["青柠汁","20 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "vesper", zh: "维斯帕", en: "Vesper", aliases: [],
+      tags: ["干净","柑橘","金酒","伏特加"],
+      copy: "一阵清凉的柑橘香掠过，白葡萄的香很轻，喝下去酒劲来得直接。",
+      recipes: [
+        {
+          ingredients: [["马丁米勒金酒","60 ml"],["利莱白利口(LILLET)","10 ml"],["坎特一号伏特加","20 ml"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "white-lady", zh: "白色佳人", en: "White Lady", aliases: [],
+      tags: ["偏酸","清爽","柑橘","金酒","橙味利口酒"],
+      copy: "指尖折过一片橙皮，香气一下子散开，随后是轻快的柠檬酸。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","45 ml"],["君度利口","20 ml"],["黄柠","22.5 ml"],["双糖","一把勺"]],
+          method: "摇和",
+        },
+      ],
+    },
+    {
+      key: "yokohama", zh: "横滨", en: "Yokohama", aliases: [],
+      tags: ["酸甜","柑橘","草本","金酒","伏特加"],
+      copy: "橙汁里添了一点石榴的甜，香草的气息很轻，喉间渐渐暖起来。",
+      recipes: [
+        {
+          ingredients: [["添加利金酒","30 ml"],["伏特加","20 ml"],["橙汁","30 ml"],["苦艾","一把勺"],["红石榴糖浆","一把勺"],["裴巧苦精","2 dash"]],
+          method: "摇和",
+        },
+      ],
+    },
+  ];
+  const recipeIds = new Set(drinks.flatMap(drink => drink.recipes.map((_, index) => drink.key + "-" + (index + 1))));
+  const selected = new Set();
+  const votes = new Set();
+  let current = null;
+  let openGroup = "";
+  let liqueurOpen = false;
+  let returnTo = "";
+  let listScrollTop = 0;
+
+  const normalize = word => word.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+  const namesFor = drink => [drink.zh, drink.en, ...drink.aliases].map(normalize);
+  const currentQuery = () => normalize(query.value);
+
+  function matchingDrinks(term, tags) {
+    return drinks.filter(drink =>
+      (!term || namesFor(drink).some(name => name.includes(term))) &&
+      tags.every(tag => drink.tags.includes(tag))
+    );
+  }
+
+  function activeOptions(values) {
+    return values.map(tag => {
+      const marked = selected.has(tag);
+      return '<button class="cp-option cursor-interaction" type="button" data-tag="' + tag +
+        '" aria-pressed="' + marked + '">' + (marked ? '<span aria-hidden="true">✓</span>' : '') +
+        tag + '</button>';
+    }).join("");
+  }
+
+  function renderFilters() {
+    root.querySelectorAll("[data-group]").forEach(button => {
+      const key = button.dataset.group;
+      const available = key === "spirits" ? [...groups[key].values, ...liqueurs] : groups[key].values;
+      button.setAttribute("aria-expanded", String(openGroup === key));
+      button.dataset.active = String(available.some(tag => selected.has(tag)));
+    });
+    panel.hidden = !openGroup;
+    if (!openGroup) return;
+    const group = groups[openGroup];
+    // Strength is single-select, so check alternatives without the current strength.
+    const matchingTags = openGroup === "strength"
+      ? [...selected].filter(tag => !group.values.includes(tag))
+      : [...selected];
+    const eligible = selected.size > 0
+      ? new Set(matchingDrinks(currentQuery(), matchingTags).flatMap(drink => drink.tags))
+      : null;
+    const canShow = tag => !eligible || selected.has(tag) || eligible.has(tag);
+    const availableLiqueurs = openGroup === "spirits" ? liqueurs.filter(canShow) : [];
+    pick("#cp-filter-title").textContent = group.title;
+    options.innerHTML = activeOptions(group.values.filter(canShow));
+    if (availableLiqueurs.length > 0) {
+      options.insertAdjacentHTML("beforeend", '<button class="cp-option cursor-interaction" type="button" data-action="liqueurs" aria-expanded="' + liqueurOpen + '" aria-controls="cp-liqueurs">利口酒<span class="cp-caret" aria-hidden="true"></span></button>' +
+        '<div class="cp-nested" id="cp-liqueurs"' + (liqueurOpen ? '' : ' hidden') + '>' + activeOptions(availableLiqueurs) + '</div>');
+    }
+    if (options.childElementCount === 0) {
+      options.innerHTML = '<p class="cp-filter-empty" role="status">当前条件下没有可叠加的标签</p>';
+    }
+  }
+
+  function renderList() {
+    const term = currentQuery();
+    const activeTags = [...selected];
+    const matches = matchingDrinks(term, activeTags);
+    pick(".cp-search-clear").hidden = !query.value;
+    pick(".cp-active").hidden = !activeTags.length;
+    chipList.innerHTML = activeTags.map(tag =>
+      '<button type="button" class="cp-chip cursor-interaction" data-remove="' + tag + '" aria-label="移除' + tag + '"><span>' + tag + '<b aria-hidden="true">×</b></span></button>'
+    ).join("");
+    pick("#cp-results-title").textContent = term || activeTags.length ? "搜索结果" : "全部经典";
+    pick(".cp-result-count").textContent = matches.length + " 杯";
+    pick(".cp-empty").hidden = matches.length > 0;
+    results.hidden = !matches.length;
+    results.innerHTML = matches.map(drink =>
+      '<li><button type="button" class="cp-card cursor-interaction" data-drink="' + drink.key + '">' +
+      '<span class="cp-card-label"><span class="cp-card-zh">' + drink.zh + '</span><span class="cp-card-en">' + drink.en + '</span></span>' +
+      '<span class="cp-card-copy">' + drink.copy + '</span><span class="cp-chevron" aria-hidden="true"></span></button></li>'
+    ).join("");
+  }
+
+  function recipeMarkup(entry) {
+    const marked = votes.has(entry.id);
+    const version = "配方 " + entry.number + (entry.recipe.demo ? " · 演示" : "");
+    return '<article class="cp-recipe" aria-label="' + version + '">' +
+      (current.recipes.length > 1 ? '<p class="cp-version-title">' + version + '</p>' : '') +
+      '<dl>' + entry.recipe.ingredients.map(([ingredient, amount]) =>
+        '<div class="cp-ingredient"><dt>' + ingredient + '</dt><dd>' + amount + '</dd></div>'
+      ).join("") + '</dl>' +
+      '<p class="cp-method">做法 · ' + entry.recipe.method + '</p>' +
+      (entry.recipe.note ? '<p class="cp-recipe-note">备注 · ' + entry.recipe.note + '</p>' : '') +
+      '<div class="cp-recipe-footer">' + (entry.recipe.demo ? '' : '<p class="cp-credit">' + (entry.recipe.credit || "出处待补") + '</p>') +
+      '<button type="button" class="cp-star cursor-interaction" data-recipe="' + entry.id + '" aria-pressed="' + marked +
+      '" aria-label="' + version + '，' + (marked ? "取消认可，1 星" : "认可，0 星") + '">' +
+      '<span aria-hidden="true">' + (marked ? "★" : "☆") + '</span> ' + (marked ? "已认可 1" : "认可 0") + '</button></div></article>';
+  }
+
+  function renderRecipes() {
+    const ordered = current.recipes.map((recipe, index) => ({
+      recipe, number: index + 1, id: current.key + "-" + (index + 1),
+    })).sort((a, b) => Number(votes.has(b.id)) - Number(votes.has(a.id)) || a.number - b.number);
+    pick(".cp-featured").innerHTML = recipeMarkup(ordered[0]);
+    const extras = ordered.slice(1);
+    more.hidden = !extras.length;
+    pick(".cp-more-label").textContent = "更多配方（" + extras.length + "）";
+    pick(".cp-variants").innerHTML = extras.map(recipeMarkup).join("");
+  }
+
+  function showDetail(drink, { focus = true } = {}) {
+    if (!home.hidden) listScrollTop = scroller().scrollTop;
+    current = drink;
+    home.hidden = true;
+    detail.hidden = false;
+    pick("#cp-detail-name").textContent = drink.zh;
+    pick(".cp-drink-en").textContent = drink.en;
+    pick(".cp-drink-copy").textContent = drink.copy;
+    pick(".cp-announcement").textContent = "";
+    more.open = false;
+    renderRecipes();
+    scroller().scrollTop = 0;
+    if (focus) pick(".cp-back").focus({ preventScroll: true });
+  }
+
+  function showHome({ focus = true } = {}) {
+    current = null;
+    detail.hidden = true;
+    home.hidden = false;
+    scroller().scrollTop = listScrollTop;
+    if (!focus) return;
+    const sourceCard = [...results.querySelectorAll("[data-drink]")].find(button => button.dataset.drink === returnTo);
+    if (sourceCard) sourceCard.focus({ preventScroll: true });
+    else if (!mobileLayout.matches) query.focus({ preventScroll: true });
+  }
+
+  const voteStorageKey = "classic-cocktails-share-v1";
+
+  function loadVotes() {
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(voteStorageKey) || "[]");
+      if (Array.isArray(stored)) {
+        stored.filter(id => recipeIds.has(id)).forEach(id => votes.add(id));
+      }
+    } catch {
+      // The current page still supports stars when browser storage is unavailable.
+    }
+  }
+
+  function saveVotes() {
+    try {
+      window.localStorage.setItem(voteStorageKey, JSON.stringify([...votes]));
+    } catch {
+      // In-memory stars still work for this visit.
+    }
+  }
+
+  function focusOption(tag) {
+    [...options.querySelectorAll("[data-tag]")].find(button => button.dataset.tag === tag)?.focus({ preventScroll: true });
+  }
+
+  query.addEventListener("input", () => {
+    renderFilters();
+    renderList();
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const exact = drinks.filter(drink => namesFor(drink).includes(currentQuery()));
+    if (exact.length === 1) {
+      returnTo = "";
+      showDetail(exact[0]);
+    } else {
+      renderList();
+    }
+  });
+
+  phone.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button || !phone.contains(button)) return;
+    const { group, tag, remove, drink, recipe, action } = button.dataset;
+    if (group) {
+      openGroup = openGroup === group ? "" : group;
+      if (openGroup !== "spirits") liqueurOpen = false;
+      renderFilters();
+    } else if (tag) {
+      if (selected.has(tag)) selected.delete(tag);
+      else {
+        if (openGroup === "strength") groups.strength.values.forEach(value => selected.delete(value));
+        selected.add(tag);
+      }
+      renderFilters();
+      renderList();
+      focusOption(tag);
+    } else if (remove) {
+      selected.delete(remove);
+      renderFilters();
+      renderList();
+      const nextChip = chipList.querySelector("button");
+      (nextChip || pick(".cp-filters button")).focus({ preventScroll: true });
+    } else if (drink) {
+      returnTo = drink;
+      showDetail(drinks.find(item => item.key === drink));
+    } else if (recipe) {
+      if (votes.has(recipe)) votes.delete(recipe);
+      else votes.add(recipe);
+      renderRecipes();
+      const updatedButton = detail.querySelector('[data-recipe="' + recipe + '"]');
+      if (updatedButton?.closest("details")) more.open = true;
+      updatedButton?.focus({ preventScroll: true });
+      pick(".cp-announcement").textContent = votes.has(recipe) ? "已认可这份配方" : "已取消认可";
+      saveVotes();
+    } else if (action === "close-filter") {
+      const trigger = root.querySelector('[data-group="' + openGroup + '"]');
+      openGroup = "";
+      renderFilters();
+      trigger?.focus({ preventScroll: true });
+    } else if (action === "liqueurs") {
+      liqueurOpen = !liqueurOpen;
+      renderFilters();
+      pick('[data-action="liqueurs"]').focus({ preventScroll: true });
+    } else if (action === "back") {
+      showHome();
+    } else if (action === "clear-filters" || action === "clear-query" || action === "reset-search") {
+      if (action !== "clear-query") selected.clear();
+      if (action !== "clear-filters") query.value = "";
+      renderFilters();
+      renderList();
+      (action === "clear-filters" ? pick(".cp-filters button") : query).focus({ preventScroll: true });
+    }
+  });
+
+  phone.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !openGroup || home.hidden) return;
+    const trigger = root.querySelector('[data-group="' + openGroup + '"]');
+    openGroup = "";
+    renderFilters();
+    trigger?.focus({ preventScroll: true });
+  });
+
+  loadVotes();
+  renderFilters();
+  renderList();
+})();
+</script>
+</body>
+</html>
