@@ -1,2 +1,5 @@
 # Excel 临时锁定文件
 ~$*.xlsx
+
+# 本地更新脚本
+update.bat
